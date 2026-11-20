@@ -1,0 +1,895 @@
+{
+ "$id": "ops-core.event/1",
+ "type": "object",
+ "required": [
+  "schema",
+  "event_id",
+  "dedupe_key",
+  "type",
+  "item_id",
+  "source",
+  "at",
+  "payload"
+ ],
+ "properties": {
+  "schema": {
+   "const": "ops-core.event/1"
+  },
+  "event_id": {
+   "type": "string",
+   "minLength": 1
+  },
+  "dedupe_key": {
+   "type": "string",
+   "minLength": 1
+  },
+  "type": {
+   "enum": [
+    "answer_received",
+    "architect_disposed",
+    "blocker_cleared",
+    "blocker_reported",
+    "cancel_requested",
+    "card_raised",
+    "clarification_needed",
+    "clarification_provided",
+    "command_sending",
+    "command_voided",
+    "delivery_resolved",
+    "delivery_unknown",
+    "deploy_approved",
+    "deploy_rejected",
+    "deploy_result",
+    "deploy_ticket_linked",
+    "dispatched",
+    "escalated",
+    "external_step_registered",
+    "external_verified",
+    "handoff_acked",
+    "handoff_packaged",
+    "handoff_requested",
+    "intake_validated",
+    "interpreted",
+    "owner_closed",
+    "pause_requested",
+    "receipt",
+    "request_received",
+    "resume_requested",
+    "revision_requested",
+    "routing_updated",
+    "verification_concluded",
+    "verification_recorded",
+    "wait_timeout",
+    "work_delivered"
+   ]
+  },
+  "item_id": {
+   "type": "string",
+   "minLength": 1
+  },
+  "source": {
+   "type": "object",
+   "required": [
+    "kind",
+    "id"
+   ],
+   "properties": {
+    "kind": {
+     "enum": [
+      "entry",
+      "architect",
+      "session",
+      "runtime",
+      "system",
+      "verifier"
+     ]
+    },
+    "id": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "additionalProperties": false
+  },
+  "causation_id": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "expected_version": {
+   "type": [
+    "integer",
+    "null"
+   ],
+   "minimum": 1
+  },
+  "at": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}"
+  },
+  "payload": {
+   "type": "object"
+  }
+ },
+ "additionalProperties": false,
+ "x-payloads": {
+  "request_received": {
+   "type": "object",
+   "required": [
+    "goal",
+    "project",
+    "text_ref"
+   ],
+   "properties": {
+    "goal": {
+     "type": "string",
+     "minLength": 1
+    },
+    "project": {
+     "type": "string",
+     "minLength": 1
+    },
+    "text_ref": {
+     "type": "string",
+     "minLength": 1
+    },
+    "policy": {
+     "type": "object"
+    }
+   },
+   "additionalProperties": true
+  },
+  "intake_validated": {
+   "type": "object",
+   "required": [
+    "text_ref"
+   ],
+   "properties": {
+    "text_ref": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "additionalProperties": true
+  },
+  "interpreted": {
+   "type": "object",
+   "required": [
+    "plan"
+   ],
+   "properties": {
+    "plan": {
+     "type": "string",
+     "minLength": 1
+    },
+    "acceptance": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "required"
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1
+       },
+       "required": {
+        "type": "boolean"
+       }
+      },
+      "additionalProperties": true
+     }
+    }
+   },
+   "additionalProperties": true
+  },
+  "clarification_needed": {
+   "type": "object",
+   "required": [
+    "questions"
+   ],
+   "properties": {
+    "questions": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   },
+   "additionalProperties": true
+  },
+  "clarification_provided": {
+   "type": "object",
+   "required": [
+    "text_ref"
+   ],
+   "properties": {
+    "text_ref": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "additionalProperties": true
+  },
+  "dispatched": {
+   "type": "object",
+   "required": [
+    "owner_session",
+    "run_id",
+    "config_hash",
+    "input_hash"
+   ],
+   "properties": {
+    "owner_session": {
+     "type": "string",
+     "minLength": 1
+    },
+    "run_id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "config_hash": {
+     "type": "string",
+     "minLength": 1
+    },
+    "input_hash": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "additionalProperties": true
+  },
+  "receipt": {
+   "type": "object",
+   "required": [
+    "command_id",
+    "outcome"
+   ],
+   "properties": {
+    "command_id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "outcome": {
+     "enum": [
+      "accepted",
+      "rejected",
+      "failed",
+      "owner_closed"
+     ]
+    }
+   },
+   "additionalProperties": true
+  },
+  "delivery_unknown": {
+   "type": "object",
+   "required": [
+    "command_id"
+   ],
+   "properties": {
+    "command_id": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "additionalProperties": true
+  },
+  "delivery_resolved": {
+   "type": "object",
+   "required": [
+    "command_id",
+    "outcome"
+   ],
+   "properties": {
+    "command_id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "outcome": {
+     "enum": [
+      "delivered",
+      "not_delivered",
+      "failed"
+     ]
+    }
+   },
+   "additionalProperties": true
+  },
+  "work_delivered": {
+   "type": "object",
+   "required": [
+    "run_id",
+    "req_version",
+    "artifacts"
+   ],
+   "properties": {
+    "run_id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "req_version": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "artifacts": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "object",
+      "required": [
+       "path",
+       "type",
+       "hash"
+      ],
+      "properties": {
+       "path": {
+        "type": "string",
+        "minLength": 1
+       },
+       "type": {
+        "type": "string",
+        "minLength": 1
+       },
+       "hash": {
+        "type": "string",
+        "minLength": 1
+       }
+      },
+      "additionalProperties": true
+     }
+    }
+   },
+   "additionalProperties": true
+  },
+  "card_raised": {
+   "type": "object",
+   "required": [
+    "card_id",
+    "req_version"
+   ],
+   "properties": {
+    "card_id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "req_version": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "blocking": {
+     "type": "boolean"
+    },
+    "gate": {
+     "type": "object"
+    },
+    "relayed_by": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "additionalProperties": true
+  },
+  "answer_received": {
+   "type": "object",
+   "required": [
+    "card_id",
+    "req_version",
+    "answer_ref",
+    "verified"
+   ],
+   "properties": {
+    "card_id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "req_version": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "answer_ref": {
+     "type": "string",
+     "minLength": 1
+    },
+    "verified": {
+     "type": "boolean"
+    },
+    "should_ask": {
+     "enum": [
+      "should",
+      "should_not"
+     ]
+    }
+   },
+   "additionalProperties": true
+  },
+  "wait_timeout": {
+   "type": "object",
+   "required": [
+    "timeout_seq"
+   ],
+   "properties": {
+    "timeout_seq": {
+     "type": "integer",
+     "minimum": 1
+    }
+   },
+   "additionalProperties": true
+  },
+  "revision_requested": {
+   "type": "object",
+   "required": [
+    "text_ref"
+   ],
+   "properties": {
+    "text_ref": {
+     "type": "string",
+     "minLength": 1
+    },
+    "acceptance": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "id",
+       "required"
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1
+       },
+       "required": {
+        "type": "boolean"
+       }
+      },
+      "additionalProperties": true
+     }
+    }
+   },
+   "additionalProperties": true
+  },
+  "verification_recorded": {
+   "type": "object",
+   "required": [
+    "condition_id",
+    "status",
+    "bundle_hash",
+    "req_version",
+    "evidence"
+   ],
+   "properties": {
+    "condition_id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "status": {
+     "enum": [
+      "passed",
+      "failed"
+     ]
+    },
+    "bundle_hash": {
+     "type": "string",
+     "minLength": 1
+    },
+    "req_version": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "evidence": {
+     "type": "object",
+     "required": [
+      "source",
+      "observed_at",
+      "measurement_version",
+      "estimate",
+      "reason"
+     ],
+     "properties": {
+      "source": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "observed_at": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "measurement_version": {
+       "type": [
+        "string",
+        "null"
+       ]
+      },
+      "estimate": {
+       "type": "boolean"
+      },
+      "reason": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     },
+     "additionalProperties": false
+    }
+   },
+   "additionalProperties": true
+  },
+  "verification_concluded": {
+   "type": "object",
+   "required": [
+    "verdict"
+   ],
+   "properties": {
+    "verdict": {
+     "enum": [
+      "pass",
+      "fail"
+     ]
+    }
+   },
+   "additionalProperties": true
+  },
+  "external_step_registered": {
+   "type": "object",
+   "required": [
+    "step",
+    "verifier"
+   ],
+   "properties": {
+    "step": {
+     "type": "string",
+     "minLength": 1
+    },
+    "verifier": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "additionalProperties": true
+  },
+  "external_verified": {
+   "type": "object",
+   "required": [
+    "step",
+    "result"
+   ],
+   "properties": {
+    "step": {
+     "type": "string",
+     "minLength": 1
+    },
+    "result": {
+     "enum": [
+      "ok",
+      "failed"
+     ]
+    }
+   },
+   "additionalProperties": true
+  },
+  "deploy_ticket_linked": {
+   "type": "object",
+   "required": [
+    "ticket_id",
+    "bundle_hash"
+   ],
+   "properties": {
+    "ticket_id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "bundle_hash": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "additionalProperties": true
+  },
+  "deploy_approved": {
+   "type": "object",
+   "required": [
+    "ticket_id",
+    "approval_source"
+   ],
+   "properties": {
+    "ticket_id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "approval_source": {
+     "enum": [
+      "faceid",
+      "passcode"
+     ]
+    }
+   },
+   "additionalProperties": true
+  },
+  "deploy_rejected": {
+   "type": "object",
+   "required": [
+    "ticket_id"
+   ],
+   "properties": {
+    "ticket_id": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "additionalProperties": true
+  },
+  "deploy_result": {
+   "type": "object",
+   "required": [
+    "ticket_id",
+    "success",
+    "bundle_hash"
+   ],
+   "properties": {
+    "ticket_id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "success": {
+     "type": "boolean"
+    },
+    "bundle_hash": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "additionalProperties": true
+  },
+  "blocker_reported": {
+   "type": "object",
+   "required": [
+    "reason",
+    "blocker_owner",
+    "unblock_condition"
+   ],
+   "properties": {
+    "reason": {
+     "type": "string",
+     "minLength": 1
+    },
+    "blocker_owner": {
+     "type": "string",
+     "minLength": 1
+    },
+    "unblock_condition": {
+     "type": "string",
+     "minLength": 1
+    },
+    "gate": {
+     "type": "object"
+    }
+   },
+   "additionalProperties": true
+  },
+  "blocker_cleared": {
+   "type": "object",
+   "required": [
+    "basis"
+   ],
+   "properties": {
+    "basis": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "additionalProperties": true
+  },
+  "escalated": {
+   "type": "object",
+   "required": [
+    "reason"
+   ],
+   "properties": {
+    "reason": {
+     "type": "string",
+     "minLength": 1
+    },
+    "gate": {
+     "type": "object"
+    }
+   },
+   "additionalProperties": true
+  },
+  "architect_disposed": {
+   "type": "object",
+   "required": [
+    "next"
+   ],
+   "properties": {
+    "next": {
+     "enum": [
+      "resume",
+      "to_dispatch",
+      "needs_clarification"
+     ]
+    }
+   },
+   "additionalProperties": true
+  },
+  "handoff_requested": {
+   "type": "object",
+   "required": [
+    "handoff_id",
+    "reason"
+   ],
+   "properties": {
+    "handoff_id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "reason": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "additionalProperties": true
+  },
+  "handoff_packaged": {
+   "type": "object",
+   "required": [
+    "handoff_id",
+    "package_hash",
+    "req_version"
+   ],
+   "properties": {
+    "handoff_id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "package_hash": {
+     "type": "string",
+     "minLength": 1
+    },
+    "req_version": {
+     "type": "integer",
+     "minimum": 1
+    }
+   },
+   "additionalProperties": true
+  },
+  "handoff_acked": {
+   "type": "object",
+   "required": [
+    "handoff_id",
+    "new_session",
+    "run_id",
+    "package_hash",
+    "req_version"
+   ],
+   "properties": {
+    "handoff_id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "new_session": {
+     "type": "string",
+     "minLength": 1
+    },
+    "run_id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "package_hash": {
+     "type": "string",
+     "minLength": 1
+    },
+    "req_version": {
+     "type": "integer",
+     "minimum": 1
+    }
+   },
+   "additionalProperties": true
+  },
+  "owner_closed": {
+   "type": "object",
+   "required": [
+    "session"
+   ],
+   "properties": {
+    "session": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "additionalProperties": true
+  },
+  "pause_requested": {
+   "type": "object",
+   "required": [
+    "decision_source"
+   ],
+   "properties": {
+    "decision_source": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "additionalProperties": true
+  },
+  "resume_requested": {
+   "type": "object",
+   "required": [
+    "decision_source"
+   ],
+   "properties": {
+    "decision_source": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "additionalProperties": true
+  },
+  "cancel_requested": {
+   "type": "object",
+   "required": [
+    "decision_source",
+    "reason"
+   ],
+   "properties": {
+    "decision_source": {
+     "type": "string",
+     "minLength": 1
+    },
+    "reason": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "additionalProperties": true
+  },
+  "routing_updated": {
+   "type": "object",
+   "required": [
+    "preferred_session"
+   ],
+   "properties": {
+    "preferred_session": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "additionalProperties": true
+  },
+  "command_voided": {
+   "type": "object",
+   "required": [
+    "command_id"
+   ],
+   "properties": {
+    "command_id": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "additionalProperties": true
+  },
+  "command_sending": {
+   "type": "object",
+   "required": [
+    "command_id"
+   ],
+   "properties": {
+    "command_id": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "additionalProperties": true
+  }
+ }
+}

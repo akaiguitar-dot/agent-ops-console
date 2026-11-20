@@ -1,0 +1,13 @@
+Agent Ops Console (Open-Source Showcase & Governance Core)
+Copyright 2026 Harry (Aiden) Chou
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+This repository ships zero third-party runtime dependencies in its core Python
+and WebAuthn TypeScript modules. Optional build, test, and desktop-window
+packages (`pytest`, `pywebview`, `pystray`, `Pillow`) are installed separately
+under their respective open-source licenses.

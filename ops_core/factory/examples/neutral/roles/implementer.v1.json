@@ -1,0 +1,22 @@
+{
+ "schema": "ops-core.factory/1",
+ "kind": "role",
+ "id": "implementer",
+ "version": 1,
+ "task_types": [
+  "fix",
+  "research"
+ ],
+ "tools": [
+  "unit-test"
+ ],
+ "needs": [
+  "read",
+  "write",
+  "search"
+ ],
+ "providers": [
+  "fake-provider"
+ ],
+ "prompt": "p-implementer"
+}

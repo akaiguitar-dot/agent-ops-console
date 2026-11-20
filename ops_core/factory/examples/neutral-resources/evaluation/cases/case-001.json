@@ -1,0 +1,13 @@
+{
+ "id": "case-001",
+ "task_type": "fix",
+ "input": {
+  "target": "tests/test_example.py"
+ },
+ "expect": {
+  "verdict": "pass",
+  "evidence": [
+   "unit-test"
+  ]
+ }
+}

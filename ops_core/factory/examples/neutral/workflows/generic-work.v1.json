@@ -1,0 +1,59 @@
+{
+ "schema": "ops-core.factory/1",
+ "kind": "workflow",
+ "id": "generic-work",
+ "version": 1,
+ "initial": "intake",
+ "terminal": [
+  "done"
+ ],
+ "description": "中性範例流程",
+ "stages": [
+  {
+   "id": "intake",
+   "next": [
+    "interpret"
+   ]
+  },
+  {
+   "id": "interpret",
+   "next": [
+    "dispatch"
+   ]
+  },
+  {
+   "id": "dispatch",
+   "next": [
+    "work"
+   ]
+  },
+  {
+   "id": "work",
+   "next": [
+    "verify",
+    "ask_human"
+   ],
+   "role": "implementer"
+  },
+  {
+   "id": "ask_human",
+   "next": [
+    "work"
+   ],
+   "waits_on": "human",
+   "timeout_s": 3600,
+   "on_timeout": "remind_architect"
+  },
+  {
+   "id": "verify",
+   "next": [
+    "done"
+   ],
+   "gate": "acceptance"
+  },
+  {
+   "id": "done",
+   "next": []
+  }
+ ]
+}

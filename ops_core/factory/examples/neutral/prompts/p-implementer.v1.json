@@ -1,0 +1,8 @@
+{
+ "schema": "ops-core.factory/1",
+ "kind": "prompt",
+ "id": "p-implementer",
+ "version": 1,
+ "text_sha256": "8162e6b80a97e1a6476f2b89cc51721936daf8cd4f70fbc660b482d1643f6ef9",
+ "ref": "prompts/implementer.md"
+}

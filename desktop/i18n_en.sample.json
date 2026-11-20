@@ -1,0 +1,33 @@
+{
+  "_description": "Neutral English UI term & string catalog sample used across Desktop Shell and Mobile Worker.",
+  "terms": {
+    "session": "Shift",
+    "orchestrator": "Orchestrator",
+    "onDuty": "Active orchestrator",
+    "newSession": "Open shift",
+    "closeSession": "Close shift",
+    "brief": "Task brief",
+    "report": "Delivery report",
+    "workstream": "Workline",
+    "needsAction": "Needs your action",
+    "decision": "Decision card",
+    "deployRequest": "Deploy ticket",
+    "biometric": "Face ID / Passkey",
+    "quota": "Usage quota",
+    "domain": "ops.example.com",
+    "projectRoot": "~/your-project",
+    "cabinetDir": "~/ops-cabinet"
+  },
+  "strings": {
+    "nav.home": "Overview & Inbox",
+    "nav.shifts": "AI {$session}s",
+    "nav.work": "{$workstream}s & {$quota}",
+    "nav.docs": "Deliverables",
+    "inbox.approve_biometric": "Approve ({$biometric})",
+    "inbox.return_with_reason": "Return with feedback",
+    "shifts.collapsed_steps": "Ran {n} tool steps",
+    "shifts.new_messages_below": "New messages ↓",
+    "quota.window_5h": "5-Hour Rolling Window",
+    "quota.window_7d": "7-Day Rolling Estimate"
+  }
+}

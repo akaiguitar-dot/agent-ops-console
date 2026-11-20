@@ -1,0 +1,49 @@
+{
+ "schema": "ops-core.factory/1",
+ "kind": "release",
+ "id": "rel-neutral",
+ "version": 1,
+ "approved_by": "decision:example-1",
+ "selects": {
+  "workflow": "generic-work",
+  "routing": "default-routing"
+ },
+ "pins": [
+  {
+   "kind": "workflow",
+   "id": "generic-work",
+   "version": 1,
+   "sha256": "e805282984f354cbccea176557800c3474016bdd06f40e083a96dd8fa5b0e2e3"
+  },
+  {
+   "kind": "role",
+   "id": "implementer",
+   "version": 1,
+   "sha256": "f017324834c915847150459f1ff003c00cdf8414647e89b80c07ec19610039e5"
+  },
+  {
+   "kind": "provider",
+   "id": "fake-provider",
+   "version": 1,
+   "sha256": "cc3efb3c6898e639b9bb179199418880c89fd05c33b7e0b4ab15316184e3155d"
+  },
+  {
+   "kind": "tool",
+   "id": "unit-test",
+   "version": 1,
+   "sha256": "2e404088402db673cd16193ae72a4139b62dfdd32a39cb61a12b6363cadb75a9"
+  },
+  {
+   "kind": "prompt",
+   "id": "p-implementer",
+   "version": 1,
+   "sha256": "bb81faaa59d04f2835c3c8da537622d44118fe18907fa4f5b62f4a03461b5ef4"
+  },
+  {
+   "kind": "routing",
+   "id": "default-routing",
+   "version": 1,
+   "sha256": "75f17fbd62c203b175ea3464ecc38ab4e227eb24f48936fd0b50bff678db1b8c"
+  }
+ ]
+}

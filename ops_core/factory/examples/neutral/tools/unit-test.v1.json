@@ -1,0 +1,18 @@
+{
+ "schema": "ops-core.factory/1",
+ "kind": "tool",
+ "id": "unit-test",
+ "version": 1,
+ "validator_id": "validator.unit-test.v1",
+ "needs": [
+  "read"
+ ],
+ "input_schema": {
+  "type": "object",
+  "properties": {
+   "target": {
+    "type": "string"
+   }
+  }
+ }
+}

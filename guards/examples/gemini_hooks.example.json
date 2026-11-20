@@ -1,0 +1,10 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "command": "python -I -X utf8 guards/guard_pretooluse.py",
+        "timeoutMs": 10000
+      }
+    ]
+  }
+}

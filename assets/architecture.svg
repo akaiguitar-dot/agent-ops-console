@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620" role="img" aria-label="Agent Ops Console Architecture Diagram">
+  <defs>
+    <style>
+      .bg { fill: #0d1117; }
+      .panel { fill: #161b22; stroke: #30363d; stroke-width: 1.5; rx: 12; }
+      .card-blue { fill: #122136; stroke: #388bfd; stroke-width: 1.5; rx: 8; }
+      .card-green { fill: #11261e; stroke: #3fb950; stroke-width: 1.5; rx: 8; }
+      .card-amber { fill: #2b2111; stroke: #d29922; stroke-width: 1.5; rx: 8; }
+      .card-red { fill: #2d1418; stroke: #f85149; stroke-width: 1.5; rx: 8; }
+      .card-purple { fill: #211832; stroke: #a371f7; stroke-width: 1.5; rx: 8; }
+      .title { font: 700 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #f0f6fc; }
+      .sub { font: 500 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #8b949e; }
+      .h { font: 700 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #e6edf3; }
+      .b { font: 400 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #c9d1d9; }
+      .mono { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #79c0ff; }
+      .mono-red { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #ffa198; }
+      .mono-green { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #7ee787; }
+      .mono-amber { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #f2cc60; }
+      .edge { stroke: #58a6ff; stroke-width: 1.8; fill: none; marker-end: url(#arrow-blue); }
+      .edge-green { stroke: #3fb950; stroke-width: 1.8; fill: none; marker-end: url(#arrow-green); }
+      .edge-red { stroke: #f85149; stroke-width: 1.8; stroke-dasharray: 5 4; fill: none; marker-end: url(#arrow-red); }
+      .edge-amber { stroke: #d29922; stroke-width: 1.8; fill: none; marker-end: url(#arrow-amber); }
+    </style>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3fb950"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f85149"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d29922"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1120" height="620" rx="14"/>
+
+  <!-- Header -->
+  <text x="32" y="38" class="title">Agent Ops Console — Deterministic Human-in-the-Loop Multi-Agent Architecture</text>
+  <text x="32" y="58" class="sub">One non-programmer owner orchestrating concurrent Claude, Codex, and Gemini shifts behind mechanical permission &amp; biometric gates</text>
+
+  <!-- TOP LAYER: Human Surfaces -->
+  <rect x="32" y="78" width="1056" height="106" class="panel"/>
+  <text x="50" y="101" class="sub">HUMAN CONTROL SURFACES (THIN CLIENTS — SPEAK, INSPECT, APPROVE ONCE)</text>
+
+  <rect x="52" y="112" width="320" height="58" class="card-blue"/>
+  <text x="68" y="134" class="h">Desktop Workbench (Edge WebView2)</text>
+  <text x="68" y="153" class="b">Tear-off shift streams · Diff viewer · Session PIN</text>
+
+  <rect x="400" y="112" width="330" height="58" class="card-green"/>
+  <text x="416" y="134" class="h">Mobile Console (Cloudflare Worker + D1)</text>
+  <text x="416" y="153" class="mono-green">WebAuthn ES256 (Face ID) · SHA-256 Snapshot Lock</text>
+
+  <rect x="758" y="112" width="310" height="58" class="card-purple"/>
+  <text x="774" y="134" class="h">Four-Node Low-Noise Routing</text>
+  <text x="774" y="153" class="b">DELIVER · BLOCKED · [CARD] · CLOSEOUT</text>
+
+  <!-- MIDDLE LAYER: Orchestration, Quota & Governance Core -->
+  <rect x="32" y="212" width="680" height="186" class="panel"/>
+  <text x="50" y="235" class="sub">LOCAL ORCHESTRATION ENGINE &amp; DETERMINISTIC GOVERNANCE CORE (127.0.0.1)</text>
+
+  <rect x="52" y="248" width="305" height="64" class="card-blue"/>
+  <text x="68" y="270" class="h">Unified Shift Engine (engine/)</text>
+  <text x="68" y="288" class="b">Normalized EventBus · Handover ChainLock</text>
+  <text x="68" y="303" class="mono">worktree_guard · size_rules · ctx_guard (80%)</text>
+
+  <rect x="380" y="248" width="312" height="64" class="card-amber"/>
+  <text x="396" y="270" class="h">Quota &amp; Spend Ledger (quota/)</text>
+  <text x="396" y="288" class="b">5h &amp; 7d rolling windows · Auto-resume on reset</text>
+  <text x="396" y="303" class="mono-amber">85% throttle · 100% between-turn budget_pause</text>
+
+  <rect x="52" y="324" width="640" height="60" class="card-green"/>
+  <text x="68" y="346" class="h">Zero-Dependency State Machine &amp; Evidence Gate (ops_core/ + governance/)</text>
+  <text x="68" y="365" class="b">SQLite WAL OpsStore (require_trusted_source=True) · Hash-chained task ledger · 7-reason Card Gate · Single-claim Deploy Tickets</text>
+
+  <!-- RIGHT MIDDLE: Out-of-Band Vault & Deploy Runner -->
+  <rect x="736" y="212" width="352" height="186" class="panel"/>
+  <text x="754" y="235" class="sub">OUT-OF-SESSION EXECUTION &amp; VAULT</text>
+
+  <rect x="754" y="248" width="316" height="64" class="card-green"/>
+  <text x="770" y="270" class="h">Scheduled Deploy Runner</text>
+  <text x="770" y="288" class="b">Claims approved ticket once · Re-verifies SHA-256</text>
+  <text x="770" y="303" class="mono-green">Runs fixed deploy-targets.json commands only</text>
+
+  <rect x="754" y="324" width="316" height="60" class="card-red"/>
+  <text x="770" y="346" class="h">Out-of-Repo Credential Vault</text>
+  <text x="770" y="365" class="mono-red">~/.opsconsole/secrets (Unreadable by AI shifts)</text>
+
+  <!-- FIREWALL BAR -->
+  <rect x="32" y="424" width="1056" height="58" class="card-red"/>
+  <text x="52" y="447" class="h">PreToolUse Hard Guard Firewall + 0.3s Hook Digest Watch + Pre-Commit Secret Scanner (guards/)</text>
+  <text x="52" y="466" class="mono-red">BLOCKS: wrangler/vercel deploy · rm -rf · git reset --hard / push -f · social/email POST · credential reads · staged raw/base64/hash keys</text>
+
+  <!-- BOTTOM LAYER: Heterogeneous AI Shifts -->
+  <rect x="32" y="506" width="1056" height="92" class="panel"/>
+  <text x="50" y="528" class="sub">CONCURRENT HETEROGENEOUS AI WORKERS (ISOLATED GIT WORKTREES &amp; SUBSCRIPTION AUTH)</text>
+
+  <rect x="52" y="538" width="320" height="48" class="card-blue"/>
+  <text x="68" y="559" class="h">Claude Shifts (Agent SDK)</text>
+  <text x="68" y="576" class="mono">Orchestrator · Architecture · UI Implementation</text>
+
+  <rect x="400" y="538" width="320" height="48" class="card-purple"/>
+  <text x="416" y="559" class="h">Codex Shifts (codex exec --json)</text>
+  <text x="416" y="576" class="mono">Independent Peer Audit · Deep Refactoring</text>
+
+  <rect x="748" y="538" width="320" height="48" class="card-amber"/>
+  <text x="764" y="559" class="h">Gemini Shifts (Antigravity stream-json)</text>
+  <text x="764" y="576" class="mono">High-Throughput Research · Verification Suites</text>
+
+  <!-- Connectors -->
+  <path d="M 212 170 L 212 244" class="edge"/>
+  <path d="M 565 170 L 565 244" class="edge-amber"/>
+  <path d="M 680 142 L 890 244" class="edge-green"/>
+  <path d="M 692 354 L 750 285" class="edge-green"/>
+  <path d="M 212 482 L 212 534" class="edge"/>
+  <path d="M 560 482 L 560 534" class="edge"/>
+  <path d="M 908 482 L 908 534" class="edge"/>
+  <path d="M 372 398 L 372 420" class="edge-red"/>
+</svg>

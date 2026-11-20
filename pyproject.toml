@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-ops-console-showcase"
+version = "0.1.0"
+description = "Deterministic human-in-the-loop operations console for orchestrating concurrent Claude, Codex, and Gemini AI shifts."
+requires-python = ">=3.11"
+dependencies = []
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+readme = "README.md"
+
+[project.optional-dependencies]
+test = ["pytest>=7.4,<9"]
+desktop = ["pywebview>=5.0", "pystray>=0.19", "Pillow>=10.0"]
+
+[tool.setuptools]
+include-package-data = false
+packages = [
+    "engine",
+    "guards",
+    "governance",
+    "quota",
+    "desktop",
+    "ops_core",
+    "ops_core.core",
+    "ops_core.runtime",
+    "ops_core.adapters",
+    "ops_core.factory",
+    "ops_core.factory.schema",
+    "ops_core.factory.schema.extensions",
+    "ops_core.factory.examples",
+    "ops_core.examples",
+    "ops_core.workbench",
+    "ops_core.ledger",
+    "ops_core.control",
+    "ops_core.teams",
+]
+
+[tool.setuptools.package-data]
+"ops_core.factory.schema" = ["*.json"]
+"ops_core.factory.schema.extensions" = ["*.json"]
+"ops_core.factory.examples" = [
+    "neutral/*/*.json",
+    "neutral-resources/prompts/*.md",
+    "neutral-resources/evaluation/cases/*.json",
+]
+"ops_core.workbench" = ["README.md"]
+"desktop" = ["*.json"]

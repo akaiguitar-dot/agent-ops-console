@@ -1,0 +1,7 @@
+{
+ "schema": "ops-core.factory/1",
+ "kind": "benchmark",
+ "id": "starter-set",
+ "version": 1,
+ "cases_ref": "evaluation/cases"
+}

@@ -1,0 +1,11 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": ".*",
+        "command": ["python", "-I", "-X", "utf8", "guards/guard_pretooluse.py"],
+        "failClosed": true
+      }
+    ]
+  }
+}

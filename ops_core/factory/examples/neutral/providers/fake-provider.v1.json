@@ -1,0 +1,16 @@
+{
+ "schema": "ops-core.factory/1",
+ "kind": "provider",
+ "id": "fake-provider",
+ "version": 1,
+ "family": "fake",
+ "models": [
+  "fake-1"
+ ],
+ "harness": "in-memory",
+ "capabilities": [
+  "read",
+  "write",
+  "search"
+ ]
+}
