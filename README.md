@@ -5,7 +5,37 @@
 [![Runtime Dependencies: 0](https://img.shields.io/badge/Runtime_Deps-Zero-2ea44f.svg)](pyproject.toml)
 [![Offline Tests: 1,500](https://img.shields.io/badge/Showcase_Tests-1%2C500_Passing-brightgreen.svg)](METRICS_PROVENANCE.md)
 
-> **A deterministic, human-in-the-loop operations console designed for non-programmers orchestrating multiple autonomous AI agents (Claude, Codex, and Gemini) concurrently on a real production codebase — without losing control of files, budgets, or credentials.**
+**Run several AI coding agents at once, without letting them overwrite each other's files, approve their own deploys, or burn your quota unseen.**
+
+A human-in-the-loop control layer for Claude Code, Codex and Gemini CLI, built by a non-programmer to run real projects. The dangerous actions (deploy, delete, publish) are blocked **in code**, not by asking the agent nicely. To go live, the agent files a ticket and **you approve it on your phone with Face ID**.
+
+[繁體中文簡介 → README.zh-TW.md](README.zh-TW.md)
+
+![Desktop workbench: Claude, Codex and Gemini shifts in one stream](assets/screenshots/01-multi-agent-shifts.png)
+
+*The workbench UI is in Traditional Chinese. All names and numbers in the screenshots are synthetic demo data.*
+
+### Try it in 60 seconds (no API keys, no internet, nothing gets installed)
+
+**Windows**
+
+1. Install Python 3.11 or newer from [python.org](https://www.python.org/downloads/). On the first installer screen, tick **"Add python.exe to PATH"**.
+2. On this page click **Code → Download ZIP**, then unzip it anywhere.
+3. Double-click **`run_demo.bat`** in the unzipped folder. A window prints five lines and waits for a key.
+
+**macOS / Linux:** `python3 -I -X utf8 demo_showcase.py`
+
+**What the five lines mean**
+
+| Line | What it just showed |
+|---|---|
+| `[1/5 Engine]` | Claude, Codex and Gemini shifts ran at once. When two touched the same folder, the tool automatically gave one of them its own copy (a git worktree). |
+| `[2/5 Guards]` | A deploy command and a delete-everything command were blocked; a normal test run was allowed; a secret key hidden in base64 was caught. |
+| `[3/5 Governance]` | A request with no evidence was rejected; a proper one was queued for you; an agent claiming "the owner approved this" was rejected. |
+| `[4/5 Biometric Ticket]` | Changing one byte after approval aborted the deploy; the untouched ticket went through. |
+| `[5/5 Quota & Shell]` | At 88% of the 5-hour quota the expensive model was throttled and the cheaper one allowed; a shift that used up its token budget was paused. |
+
+> **What this is, honestly.** The demo is an offline simulation of the five mechanisms below, not the live workbench. This repository is a cleaned snapshot extracted from a working setup: running real shifts needs your own Claude Code / Codex / Gemini CLI subscriptions, and the desktop shell is Windows-only. Forks are welcome; issues, pull requests and support are not staffed (see [`CONTRIBUTING.md`](CONTRIBUTING.md)). What is not finished yet is listed under *"What is honestly not closed yet"* further down.
 
 ---
 
@@ -191,6 +221,8 @@ Built and operated daily in production by a non-programmer founder orchestrating
 ---
 
 ## Reproducible Verification & 60-Second Offline Quickstart
+
+(Non-programmers: the double-click version is at the top of this page.)
 
 Requires **Python 3.11+** only (**zero** third-party runtime packages, **zero** API keys, **zero** internet access). Every claim in this README can be verified locally with the commands below:
 
