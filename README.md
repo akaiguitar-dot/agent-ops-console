@@ -238,8 +238,10 @@ python -m venv .venv
 .venv/bin/pip install -e ".[test]"        # Windows: .venv\Scripts\python -m pip install -e ".[test]"
 .venv/bin/python -I -X utf8 -m pytest -q -p no:cacheprovider tests
 
-# 4. Re-capture all 5 Traditional Chinese WebView2 screenshots on an off-screen Windows desktop
-python -I -X utf8 scripts/capture_screenshots.py
+# 4. Maintainers only: re-capture the 5 screenshots on an off-screen Windows desktop.
+#    This needs the full desktop app, which is NOT part of this repository (only a stub is);
+#    pass its folder with --desktop-app-dir. You do not need this step to verify anything above.
+python -I -X utf8 scripts/capture_screenshots.py --desktop-app-dir <path-to-full-desktop-app>
 ```
 
 Verified output of `python -I -X utf8 demo_showcase.py`:
