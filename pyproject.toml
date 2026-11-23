@@ -23,6 +23,7 @@ packages = [
     "guards",
     "governance",
     "quota",
+    "evals",
     "desktop",
     "ops_core",
     "ops_core.core",
