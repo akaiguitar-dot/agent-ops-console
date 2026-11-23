@@ -3,7 +3,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)](pyproject.toml)
 [![Runtime Dependencies: 0](https://img.shields.io/badge/Runtime_Deps-Zero-2ea44f.svg)](pyproject.toml)
-[![Offline Tests: 1,500](https://img.shields.io/badge/Showcase_Tests-1%2C500_Passing-brightgreen.svg)](METRICS_PROVENANCE.md)
+[![Offline Tests: 1,538](https://img.shields.io/badge/Showcase_Tests-1%2C538_Passing-brightgreen.svg)](METRICS_PROVENANCE.md)
 
 **Run several AI coding agents at once, without letting them overwrite each other's files, approve their own deploys, or burn your quota unseen.**
 
@@ -61,10 +61,10 @@ The console is organised around five foundations rather than a list of component
 | Foundation | What it means | Mechanism | Measured (2026-11-19) |
 |---|---|---|---|
 | **P — Prompt** | An agent starts from **one goal sentence + a workline id**, not a project folder of Markdown | Per-workline cards (goal, done-criteria, scope, do-not-do, templates, next step, dependencies, what the owner already rejected, whether a look-and-feel preview is needed); an incomplete card blocks the shift from opening. Entry files for Claude / Codex / Gemini are generated from one source and only point to the index (`scripts/agent_spec_build.py` *(prod)*) | **33 worklines** in one single-writer state file (`docs/ops/worklines.json` *(prod)*). Card-field check is partial (standard item `l1`) |
-| **C — Context** | Swap the AI, swap the shift, nothing is lost | Memory lives in files on the host, not in any vendor: closeout summaries (six fixed sections), handoff files, a hand-over package (open cards, tickets, undelivered work, the owner's own words). Architect swap opens the new shift and waits for its first reply before closing the old one (`experiments/console-mcp/architect-sdk/waker.py:2944-3016` *(prod)*) | **965** closeout summaries; **54** handoff files in `docs/ops/relay/` *(prod)* |
+| **C — Context** | Swap the AI, swap the shift, nothing is lost | Memory lives in files on the host, not in any vendor: closeout summaries (six fixed sections), handoff files, a hand-over package (open cards, tickets, undelivered work, the owner's own words). Architect swap opens the new shift and waits for its first reply before closing the old one (`experiments/console-mcp/architect-sdk/waker.py:2944-3016` *(prod)*) | **1,059** closeout summaries *(11-23)*; **50** handoff files in `docs/ops/relay/` *(11-23, was 54 on 11-19: finished hand-offs are archived)* *(prod)* |
 | **H — Harness** | Dangerous actions are impossible for the agent, not merely discouraged | One fail-closed `PreToolUse` hook shared by all three providers; deploy / delete / history rewrite / outbound send are blocked; deploy and publish only via a ticket the owner approves with Face ID (`guards/guard_pretooluse.py`) | **285** hard blocks on a single day, 2026-11-15 (secrets 124, rules 70, deploy 39, delete 26, publish 7, other 19; `docs/ops/loop/metrics-2026-11-15.json:550-558` *(prod)*); **135** tickets executed |
-| **L — Loop** | The owner should not have to watch or nag | *Small loop (daily):* hand-offs auto-continue, idle-shift watch, quota resume, five SLOs measured every day. *Big loop (nightly):* a night pass reads the day's metrics, picks the worst SLO, writes one experiment (hypothesis / change / baseline / target) into an improvement ledger | **27** daily metric files (2026-10-23 → 2026-11-18). 2026-11-18: 58 owner messages, 0 missed, but reply p95 **756.7 s vs a 300 s target — not met** (`docs/ops/loop/metrics-2026-11-18.json` *(prod)*). Night loop: **18** night records, **45** ledger entries, **0** with a filled-in outcome |
-| **G — Group** | Many shifts at once without overwriting each other | Git worktree per shift, directory claims, leads direct members, independent peer review before merge; the architect shift is woken only for judgment (blocked / split / review / read the owner), not for progress or hand-offs | Evening of 2026-11-19: three lead shifts plus further shifts held claims at the same moment with no file collision (`python scripts/session_locks.py status` *(prod)*). **118** peer-review records: 66 pass / 52 fail; 83 P1 + 334 P2 findings; 44 reviews caught at least one P1 (`docs/ops/reviews.jsonl` *(prod)*) |
+| **L — Loop** | The owner should not have to watch or nag | *Small loop (daily):* hand-offs auto-continue, idle-shift watch, quota resume, five SLOs measured every day. *Big loop (nightly):* a night pass reads the day's metrics, picks the worst SLO, writes one experiment (hypothesis / change / baseline / target) into an improvement ledger | **31** daily metric files (2026-10-23 → 2026-11-22) *(11-23)*; the 2026-11-18 figures below are unchanged. 2026-11-18: 58 owner messages, 0 missed, but reply p95 **756.7 s vs a 300 s target — not met** (`docs/ops/loop/metrics-2026-11-18.json` *(prod)*). Night loop: **18** night records, **45** ledger entries, **0** with a filled-in outcome |
+| **G — Group** | Many shifts at once without overwriting each other | Git worktree per shift, directory claims, leads direct members, independent peer review before merge; the architect shift is woken only for judgment (blocked / split / review / read the owner), not for progress or hand-offs | Evening of 2026-11-19: three lead shifts plus further shifts held claims at the same moment with no file collision (`python scripts/session_locks.py status` *(prod)*). **138** peer-review records *(11-23)*: 73 pass / 65 fail; 101 P1 + 394 P2 findings; 57 reviews caught at least one P1 (`docs/ops/reviews.jsonl` *(prod)*) |
 
 ### What is honestly not closed yet
 
@@ -204,19 +204,19 @@ See [`SECURITY.md`](SECURITY.md) for full trust boundaries and threat-model note
 
 ## Production Scale & Verified Metrics
 
-Built and operated daily in production by a non-programmer founder orchestrating multi-agent software, data-pipeline, and infrastructure workflows (verified as of **2026-11-19**; full counting rules in [`METRICS_PROVENANCE.md`](METRICS_PROVENANCE.md)):
+Built and operated daily in production by a non-programmer founder orchestrating multi-agent software, data-pipeline, and infrastructure workflows (verified as of **2026-11-19**; rows marked *(11-23)* re-counted on **2026-11-23** with the same rules; full counting rules in [`METRICS_PROVENANCE.md`](METRICS_PROVENANCE.md)):
 
 | Metric | Verified Number | Provenance / Reproducible Command |
 |---|---:|---|
-| **Completed AI Shifts** | **965 shifts** | Archived shift closeout summaries (`docs/handoffs/summary-*.md`, `2026-09-17` – `2026-11-19`): **205 Claude**, **209 Codex**, **143 Gemini**, and **408 role-named** shifts |
+| **Completed AI Shifts** | **1,059 shifts** *(11-23)* | Archived shift closeout summaries (`docs/handoffs/summary-*.md`, `2026-09-17` – `2026-11-23`; 1,060 files minus 1 index). The provider split was **not** re-counted; as of 11-19 (965 shifts): 205 Claude, 209 Codex, 143 Gemini, 408 role-named |
 | **Automated Test Cases (Full Console)** | **10,490 tests** | Disjoint sum across 7 console suites (`ops-core` `4,645` + `console-scripts` `2,251` + `engine` `1,383` + `desktop-bridge` `986` + `architect-sdk` `526` + `console-mcp` `366` + `mobile-worker` `333`; `console-split-1113` audit baseline + `pytest --collect-only`) |
-| **Standalone Tests in This Repo** | **1,500 tests** | Directly reproducible offline: `python -I -X utf8 -m pytest -q -p no:cacheprovider tests` (`1500 passed`, `0` network/subprocess leaks enforced by `forbid_externals()`) |
+| **Standalone Tests in This Repo** | **1,538 tests** | Directly reproducible offline: `python -I -X utf8 -m pytest -q -p no:cacheprovider tests` (`1538 passed`, `0` network/subprocess leaks enforced by `forbid_externals()`) |
 | **Secret, Token & PII/Path Scan Hits** | **0 hits** (re-run 2026-11-19: `PASS`) | Directly reproducible offline: `python -I -X utf8 scripts/security_audit.py` (`secret_scan_hits=0, pii_and_path_hits=0, non_reserved_email_hits=0`) |
-| **Continuous Operating Days** | **40 days** (Console) / **93 days** (Workflow) | Live Mobile + Desktop Ops Console R1 launch `2026-10-11` – `2026-11-19` (`ops-console/README.md:3`); multi-agent repo workflow `2026-08-19` – `2026-11-19` (`hard-lessons.md:41`) |
-| **Human-in-the-Loop Decision Cards** | **784 unique cards** (`104` via Face ID) | Deduplicated by `id` across `docs/ops/worklines.json` and `docs/ops/decisions-archive/*.jsonl` |
-| **Biometric / PIN Deploy Tickets Executed** | **135 tickets** | Append-only `docs/ops/deploy-history.jsonl:1-135` (`2026-10-27` – `2026-11-19`) |
-| **Independent Peer-Audit Verdicts** | **118 audits** | Append-only `docs/ops/reviews.jsonl:1-118` |
-| **Concurrent Governed Worklines** | **33 worklines** | Active & parked engineering tracks in single-writer `docs/ops/worklines.json` |
+| **Continuous Operating Days** | **44 days** (Console) / **97 days** (Workflow) *(11-23)* | Live Mobile + Desktop Ops Console R1 launch `2026-10-11` – `2026-11-23` (`ops-console/README.md:3`); multi-agent repo workflow `2026-08-19` – `2026-11-23` (`hard-lessons.md:41`) |
+| **Human-in-the-Loop Decision Cards** | **784 unique cards** (`104` via Face ID), as of 11-19 | Deduplicated by `id` across `docs/ops/worklines.json` and `docs/ops/decisions-archive/*.jsonl` |
+| **Biometric / PIN Deploy Tickets Executed** | **191 tickets** *(11-23)* | Append-only `docs/ops/deploy-history.jsonl:1-191` (`2026-10-27` – `2026-11-23`) |
+| **Independent Peer-Audit Verdicts** | **138 audits** *(11-23)* | Append-only `docs/ops/reviews.jsonl:1-138` |
+| **Concurrent Governed Worklines** | **35 worklines** *(11-23)* | Active & parked engineering tracks in single-writer `docs/ops/worklines.json` |
 
 ---
 
@@ -233,7 +233,7 @@ python -I -X utf8 demo_showcase.py
 # 2. 4-layer secret scan + PII / local-path / RFC2606-email / PNG-chunk audit (0 hits)
 python -I -X utf8 scripts/security_audit.py
 
-# 3. Full 1,500-case offline test suite (installs pytest only; runtime deps = 0)
+# 3. Full 1,538-case offline test suite (installs pytest only; runtime deps = 0)
 python -m venv .venv
 .venv/bin/pip install -e ".[test]"        # Windows: .venv\Scripts\python -m pip install -e ".[test]"
 .venv/bin/python -I -X utf8 -m pytest -q -p no:cacheprovider tests
@@ -272,7 +272,7 @@ All 5 Multi-Agent Operations Console subsystems verified offline.
 ├── examples/                 # Claude PreToolUse hook adapter & 3-worktree neutral collaboration demo
 ├── scripts/                  # Reproducible off-screen screenshot generator & 4-layer security/PII audit CLI
 ├── assets/                   # Architecture SVG & 5 genuine Traditional Chinese desktop_e2e screenshots
-└── tests/                    # 1,500 offline unit, replay, state-invariant & zero-PII/secret leak tests
+└── tests/                    # 1,538 offline unit, replay, state-invariant & zero-PII/secret leak tests
 ```
 
 ---
