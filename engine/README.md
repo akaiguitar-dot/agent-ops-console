@@ -12,3 +12,4 @@ This package unifies heterogeneous AI coding runtimes (**Anthropic Claude Agent 
 | `ctx_guard.py` | Monitors non-subagent context utilization; triggers a 6-section structured relay handover at `>= 80%` and escalates to the orchestrator at `>= 92%`. |
 | `hidden_console.py` | `hidden_console_options()`: subprocess arguments that never flash a console window on the owner screen (inherit an existing console, otherwise create a hidden real console; never `CREATE_NO_WINDOW`). |
 | `remote_job_liveness.py` | Liveness bookkeeping for jobs on a remote preemptible worker: transient-error classification, a bounded retry schedule that never double-launches, and a lost-worker diagnosis built only from the last confirmed-alive time. |
+| `memory_yield.py` | `plan()`: when free RAM drops under the owner's keep-free line, cap the heavy jobs shifts started (never kill them); lift the cap when memory returns. Pure decision table; applying the cap is the caller's job. |

@@ -10,7 +10,7 @@ Anyone cloning this folder can reproduce the standalone counts offline:
 |---|---:|---|
 | **Runtime third-party dependencies** | **0** | Inspect `pyproject.toml` (`dependencies = []`) and `mobile_worker/webauthn.ts` (WebCrypto only). |
 | **60-second 5-pillar offline simulation** | **5 / 5 pass** | `python -I -X utf8 demo_showcase.py` |
-| **Standalone offline `pytest` cases** | **1,538** | `python -I -X utf8 -m pytest -q -p no:cacheprovider tests` (`1,473` core state/ledger/control/team/worktree tests + `27` showcase subsystem & zero-leak tests + `38` added 2026-11-23: hidden console `5`, remote-worker liveness `18`, deliverable check `7`, small-model harness `8`). |
+| **Standalone offline `pytest` cases** | **1,552** | `python -I -X utf8 -m pytest -q -p no:cacheprovider tests` (`1,473` core state/ledger/control/team/worktree tests + `27` showcase subsystem & zero-leak tests + `38` added 2026-11-23: hidden console `5`, remote-worker liveness `18`, deliverable check `7`, small-model harness `8`; `14` added 2026-12-25: burn watch `8`, memory yield `6`). |
 | **Secret, token & PII/path audit hits** | **0** (PASS 2026-11-19) | `python -I -X utf8 scripts/security_audit.py` (4-layer `guards/secret_scan.py` + PII/path/RFC2606-email/PNG-chunk audit). |
 | **Off-screen WebView2 UI screenshots** | **5 PNGs** | `python -I -X utf8 scripts/capture_screenshots.py` (captures the unmodified Traditional Chinese `workflow-desktop` shell on a hidden Windows desktop). |
 | **Allowed owner decision-card gate reasons** | **7** (+2 internal block reasons) | Inspect `ops_core/core/card_gate.py:24-25` (`CARD_REASONS`, `BLOCK_REASONS`). |
@@ -79,6 +79,6 @@ Only the rows that can be re-counted mechanically from a file were refreshed. Ev
 | Hand-off files | 54 | **50** | `ls docs/ops/relay/` (finished hand-offs are moved to `done/`, so this number goes down as well as up). |
 | Daily SLO metric files | 27 | **31** | `docs/ops/loop/metrics-2026-*.json`, last file `2026-11-22`. |
 | Night-loop records | 18 | **18** | `docs/ops/loop/night/*.json` (no new night records). |
-| Standalone tests in this repo | 1,500 | **1,538** | `pytest -q -p no:cacheprovider tests` -> `1538 passed in 107.87s`. |
+| Standalone tests in this repo | 1,500 | **1,552** | `pytest -q -p no:cacheprovider tests` -> `1552 passed in 134.41s` (2026-12-25). |
 
 **Not re-counted** (needs a heavy or non-mechanical pass, so the 2026-11-19 value stays and is labelled): provider split of shifts, the 10,490-test full-console total, decision cards 784 / Face ID 104, the five-foundation figures not listed above (hard blocks, reply p95, ledger entries, median card time).

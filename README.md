@@ -3,7 +3,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)](pyproject.toml)
 [![Runtime Dependencies: 0](https://img.shields.io/badge/Runtime_Deps-Zero-2ea44f.svg)](pyproject.toml)
-[![Offline Tests: 1,538](https://img.shields.io/badge/Showcase_Tests-1%2C538_Passing-brightgreen.svg)](METRICS_PROVENANCE.md)
+[![Offline Tests: 1,552](https://img.shields.io/badge/Showcase_Tests-1%2C552_Passing-brightgreen.svg)](METRICS_PROVENANCE.md)
 
 **Run several AI coding agents at once, without letting them overwrite each other's files, approve their own deploys, or burn your quota unseen.**
 
@@ -210,7 +210,7 @@ Built and operated daily in production by a non-programmer founder orchestrating
 |---|---:|---|
 | **Completed AI Shifts** | **1,059 shifts** *(11-23)* | Archived shift closeout summaries (`docs/handoffs/summary-*.md`, `2026-09-17` – `2026-11-23`; 1,060 files minus 1 index). The provider split was **not** re-counted; as of 11-19 (965 shifts): 205 Claude, 209 Codex, 143 Gemini, 408 role-named |
 | **Automated Test Cases (Full Console)** | **10,490 tests** | Disjoint sum across 7 console suites (`ops-core` `4,645` + `console-scripts` `2,251` + `engine` `1,383` + `desktop-bridge` `986` + `architect-sdk` `526` + `console-mcp` `366` + `mobile-worker` `333`; `console-split-1113` audit baseline + `pytest --collect-only`) |
-| **Standalone Tests in This Repo** | **1,538 tests** | Directly reproducible offline: `python -I -X utf8 -m pytest -q -p no:cacheprovider tests` (`1538 passed`, `0` network/subprocess leaks enforced by `forbid_externals()`) |
+| **Standalone Tests in This Repo** | **1,552 tests** | Directly reproducible offline: `python -I -X utf8 -m pytest -q -p no:cacheprovider tests` (`1552 passed`, `0` network/subprocess leaks enforced by `forbid_externals()`) |
 | **Secret, Token & PII/Path Scan Hits** | **0 hits** (re-run 2026-11-19: `PASS`) | Directly reproducible offline: `python -I -X utf8 scripts/security_audit.py` (`secret_scan_hits=0, pii_and_path_hits=0, non_reserved_email_hits=0`) |
 | **Continuous Operating Days** | **44 days** (Console) / **97 days** (Workflow) *(11-23)* | Live Mobile + Desktop Ops Console R1 launch `2026-10-11` – `2026-11-23` (`ops-console/README.md:3`); multi-agent repo workflow `2026-08-19` – `2026-11-23` (`hard-lessons.md:41`) |
 | **Human-in-the-Loop Decision Cards** | **784 unique cards** (`104` via Face ID), as of 11-19 | Deduplicated by `id` across `docs/ops/worklines.json` and `docs/ops/decisions-archive/*.jsonl` |
@@ -233,7 +233,7 @@ python -I -X utf8 demo_showcase.py
 # 2. 4-layer secret scan + PII / local-path / RFC2606-email / PNG-chunk audit (0 hits)
 python -I -X utf8 scripts/security_audit.py
 
-# 3. Full 1,538-case offline test suite (installs pytest only; runtime deps = 0)
+# 3. Full 1,552-case offline test suite (installs pytest only; runtime deps = 0)
 python -m venv .venv
 .venv/bin/pip install -e ".[test]"        # Windows: .venv\Scripts\python -m pip install -e ".[test]"
 .venv/bin/python -I -X utf8 -m pytest -q -p no:cacheprovider tests
@@ -272,7 +272,7 @@ All 5 Multi-Agent Operations Console subsystems verified offline.
 ├── examples/                 # Claude PreToolUse hook adapter & 3-worktree neutral collaboration demo
 ├── scripts/                  # Reproducible off-screen screenshot generator & 4-layer security/PII audit CLI
 ├── assets/                   # Architecture SVG & 5 genuine Traditional Chinese desktop_e2e screenshots
-└── tests/                    # 1,538 offline unit, replay, state-invariant & zero-PII/secret leak tests
+└── tests/                    # 1,552 offline unit, replay, state-invariant & zero-PII/secret leak tests
 ```
 
 ---
